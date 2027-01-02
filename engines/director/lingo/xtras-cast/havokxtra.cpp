@@ -897,8 +897,10 @@ void HavokWorld::reportCollisions() {
 			}
 		}
 
-		if (first >= 0)
-			events.push_back({ { contact.bodies[first]->name, contact.bodies[1 - first]->name }, contact.point, first ? -contact.normal : contact.normal, speed });
+		if (first >= 0) {
+			const Event event = { { contact.bodies[first]->name, contact.bodies[1 - first]->name }, contact.point, first ? -contact.normal : contact.normal, speed };
+			events.push_back(event);
+		}
 	}
 
 	for (auto &it : events)

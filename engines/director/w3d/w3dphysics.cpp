@@ -367,7 +367,8 @@ static Common::Array<uint> getHullTriangles(const Common::Array<Vec> &points) {
 
 	Common::Array<Tetrahedron> all;
 	Common::Array<uint> slots;	// The first ones are used, but may have changed their order
-	all.push_back({ { count, count + 1, count + 2, count + 3 }, { 0, 0, 0 }, std::numeric_limits<float>::max() });
+	const Tetrahedron surrounding = { { count, count + 1, count + 2, count + 3 }, { 0, 0, 0 }, std::numeric_limits<float>::max() };
+	all.push_back(surrounding);
 	slots.push_back(0);
 
 	uint used = 1;
